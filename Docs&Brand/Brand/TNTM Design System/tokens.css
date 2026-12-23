@@ -1,0 +1,184 @@
+/* The Next Texas Miracle — generated from tokens.json */
+:root, [data-theme="day"] {
+  --navy: #25317b; /* Brand navy, from the logo. The lettering, the ring, and the ground of every night band. Same in both themes. */
+  --green: #77be44; /* Brand green, from the logo. The horn line, stars, nodes and the main button. Never text on white (2.2:1). */
+  --sky: #00b4e5; /* THBI's blue, borrowed from the parent. Second color in charts and maps only. Never a button, a headline or a band. */
+  --navy-deep: #161e52; /* Text and icons on green fills (6.9:1), and the footer ground. Derived from navy. */
+  --navy-mist: #e9ecf7; /* Quiet fill behind photos, chips and empty image slots. Derived from navy. */
+  --green-mist: #eaf5e2; /* Quiet fill for a success message or a highlighted fact. Derived from green. */
+  --surface: #ffffff; /* Page ground. White by day, brand navy by night. */
+  --surface-soft: #f3f5fb; /* Alternate section ground, one step off the page. */
+  --surface-raised: #ffffff; /* Fields and panels that sit on a section. */
+  --ink: #25317b; /* Headlines, labels and button outlines on surface, surface-soft and surface-raised. */
+  --ink-body: #3a4166; /* Running text on surface, surface-soft and surface-raised. */
+  --ink-muted: #5b6285; /* Captions, hints and dates on surface, surface-soft and surface-raised. */
+  --line: #d5daec; /* Decorative rules between items. Not for control borders. */
+  --line-strong: #7279a3; /* Field borders and other edges people must see (3:1 or better on every surface). */
+  --action: var(--green); /* Fill of the one main button in a view. Pair with on-action. */
+  --action-hover: #8ccb5e; /* Main button while hovered. Pair with on-action. */
+  --on-action: var(--navy-deep); /* Text and icons on action and action-hover. */
+  --link: #25317b; /* Inline links on surface and surface-soft. Always underlined in green. */
+  --green-text: #3c7416; /* The only green allowed as text on light grounds: small tags, success words. */
+  --focus: #0079a3; /* Solid 3px focus ring, 2px outside the control. */
+  --error: #b3261e; /* Error text and error field borders. Always with the warning icon and words. */
+}
+[data-theme="night"] {
+  --navy: #25317b;
+  --green: #77be44;
+  --sky: #00b4e5;
+  --navy-deep: #161e52;
+  --navy-mist: #e9ecf7;
+  --green-mist: #eaf5e2;
+  --surface: #25317b;
+  --surface-soft: #1d2768;
+  --surface-raised: #303d8e;
+  --ink: #ffffff;
+  --ink-body: #e3e7f7;
+  --ink-muted: #c6cdeb;
+  --line: #4552a3;
+  --line-strong: #a3addd;
+  --action: var(--green);
+  --action-hover: #8ccb5e;
+  --on-action: var(--navy-deep);
+  --link: #ffffff;
+  --green-text: #a5db7f;
+  --focus: #ffffff;
+  --error: #ffc2b8;
+}
+:root {
+  --space-1: 4px; /* Icon to word. */
+  --space-2: 8px; /* Label to field. */
+  --space-3: 12px; /* Between buttons. */
+  --space-4: 16px; /* Phone side gutter, tight stacks. */
+  --space-5: 24px; /* Inside cards, headline to paragraph. */
+  --space-6: 32px; /* Between cards, paragraph to buttons. */
+  --space-7: 48px; /* Desktop side gutter, inside panels. */
+  --space-8: 64px; /* Section padding on phones. */
+  --space-9: 96px; /* Section padding on desktop. */
+  --space-10: 128px; /* Above and below the hero. */
+  --radius-sm: 4px; /* Fields and image corners. Echoes the slightly softened slab letters. */
+  --radius-md: 8px; /* Panels and large photos. */
+  --radius-node: 999px; /* Buttons, tags and nodes: the round ends of the horn line. */
+  --horn-line: 6px; /* Line weight when the horn line divides sections. */
+  --horn-node: 18px; /* Node diameter on a divider. */
+  --horn-line-lg: 44px; /* Line weight in a discovery path. */
+  --horn-node-lg: 132px; /* Node diameter in a discovery path, large enough for a photo or icon. */
+  --font-display: Arvo, Rockwell, "Roboto Slab", Georgia, serif;
+  --font-sans: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display-xl: 700 72px/76px var(--font-display); /* One per page, in the hero. Drops to 44px on phones. */
+  --text-display-lg: 700 48px/54px var(--font-display); /* Section headlines. Drops to 34px on phones. */
+  --text-heading: 700 30px/38px var(--font-display); /* Panel and form headlines. */
+  --text-heading-sm: 700 21px/28px var(--font-display); /* Card titles and both ends of a discovery path. */
+  --text-quote: 400 28px/42px var(--font-display); /* Pull quotes from real people, with a name beneath. */
+  --text-figure: 700 104px/96px var(--font-display); /* One big number at a time. */
+  --text-lead: 400 21px/34px var(--font-sans); /* The paragraph under a headline. Two or three lines. */
+  --text-body: 400 17px/28px var(--font-sans); /* Running text. Keep lines under 68 characters. */
+  --text-body-sm: 400 15px/24px var(--font-sans); /* Card text, navigation, footer links. */
+  --text-label: 700 15px/20px var(--font-sans); /* Buttons and field labels. Sentence case. */
+  --text-caption: 400 13px/20px var(--font-sans); /* Hints, dates, photo credits, legal lines. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-sm {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.quote {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.figure {
+  font-family: var(--font-display);
+  font-size: 104px;
+  line-height: 96px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  line-height: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Arvo";
+  src: url("fonts/Arvo-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Arvo";
+  src: url("fonts/Arvo-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Italic-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}

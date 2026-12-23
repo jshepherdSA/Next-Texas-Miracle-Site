@@ -1,0 +1,12 @@
+<!-- @dsCard group="Storytelling" height=432 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>StoryCard preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var N = window.NextTexasMiracle, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'ntm-pad ntm-cards'},['Discover','Develop','Deliver'].map(function(t,i){return h(N.StoryCard,{key:t,tag:t,href:'#',media:h('div',{className:'ntm-slot'},'Photo, 3 by 2'),title:'[Story headline, two lines at most]',text:'[One sentence that names the person and what changed.]'})})));
+</script>
+</body>
+</html>

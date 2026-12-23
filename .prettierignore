@@ -1,0 +1,6 @@
+.next
+node_modules
+Docs&Brand
+package-lock.json
+AGENTS.md
+teardown.md

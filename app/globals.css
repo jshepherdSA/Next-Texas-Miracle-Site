@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Source folders that are reference material, not app code. */
+@source not '../Docs&Brand';
+
+/*
+ * Tokens from Docs&Brand/Brand/TNTM Design System/tokens.css. See design-system.md.
+ * Put data-theme="night" on a section to turn it navy: every token switches.
+ */
+:root,
+[data-theme='day'] {
+  --navy: #25317b;
+  --green: #77be44;
+  --sky: #00b4e5;
+  --navy-deep: #161e52;
+  --navy-mist: #e9ecf7;
+  --green-mist: #eaf5e2;
+  --surface: #ffffff;
+  --surface-soft: #f3f5fb;
+  --surface-raised: #ffffff;
+  --ink: #25317b;
+  --ink-body: #3a4166;
+  --ink-muted: #5b6285;
+  --line: #d5daec;
+  --line-strong: #7279a3;
+  --action: var(--green);
+  --action-hover: #8ccb5e;
+  --on-action: var(--navy-deep);
+  --green-text: #3c7416;
+  --focus: #0079a3;
+  --error: #b3261e;
+}
+
+[data-theme='night'] {
+  --surface: #25317b;
+  --surface-soft: #1d2768;
+  --surface-raised: #303d8e;
+  --ink: #ffffff;
+  --ink-body: #e3e7f7;
+  --ink-muted: #c6cdeb;
+  --line: #4552a3;
+  --line-strong: #a3addd;
+  --green-text: #a5db7f;
+  --focus: #ffffff;
+  --error: #ffc2b8;
+}
+
+:root,
+[data-theme] {
+  /* shadcn/ui semantic names, pointed at the brand tokens. */
+  --background: var(--surface);
+  --foreground: var(--ink-body);
+  --card: var(--surface-raised);
+  --card-foreground: var(--ink-body);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--ink-body);
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-soft);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--navy-mist);
+  --accent-foreground: var(--navy);
+  --destructive: var(--error);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--focus);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-green: var(--green);
+  --color-sky: var(--sky);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-mist: var(--navy-mist);
+  --color-green-mist: var(--green-mist);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-green-text: var(--green-text);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-arvo), Rockwell, 'Roboto Slab', Georgia, serif;
+  --font-sans:
+    var(--font-open-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-display);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-node: 999px;
+
+  /* Type scale. Display sizes are fluid between the phone and desktop values. */
+  --text-display-xl: clamp(44px, 5.6vw, 72px);
+  --text-display-xl--line-height: 1.06;
+  --text-display-xl--letter-spacing: -0.015em;
+  --text-display-lg: clamp(34px, 3.9vw, 48px);
+  --text-display-lg--line-height: 1.14;
+  --text-display-lg--letter-spacing: -0.01em;
+  --text-heading: clamp(26px, 2.6vw, 30px);
+  --text-heading--line-height: 1.28;
+  --text-ask: clamp(26px, 3.3vw, 44px);
+  --text-ask--line-height: 1.22;
+  --text-ask--letter-spacing: -0.01em;
+  --text-heading-sm: 21px;
+  --text-heading-sm--line-height: 28px;
+  --text-figure: clamp(60px, 7vw, 104px);
+  --text-figure--line-height: 0.94;
+  --text-figure--letter-spacing: -0.03em;
+  --text-figure-md: clamp(56px, 5.6vw, 80px);
+  --text-figure-md--line-height: 0.94;
+  --text-figure-md--letter-spacing: -0.03em;
+  --text-lead: clamp(19px, 1.6vw, 21px);
+  --text-lead--line-height: 1.6;
+  --text-body: 17px;
+  --text-body--line-height: 28px;
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 24px;
+  --text-label: 15px;
+  --text-label--line-height: 20px;
+  --text-caption: 13px;
+  --text-caption--line-height: 20px;
+
+  --ease-out-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    /* Sections land flush under the header: 72px on phones, 80px above. */
+    scroll-padding-top: 72px;
+    @media (width >= 768px) {
+      scroll-padding-top: 80px;
+    }
+    /* Left edge of the page container's content, for gradients that track text. */
+    --edge: max(48px, calc((100vw - 1200px) / 2));
+  }
+  body {
+    @apply bg-surface text-body text-ink-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold text-ink;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--green);
+    color: var(--navy-deep);
+  }
+}
+
+/*
+ * The button shape: the ring from the logo, stretched. It is a shade fuller than
+ * a true ellipse, so the ends stay round and the label keeps its room. Painted
+ * on ::before, so a focus outline is never cut off. Set the fill with
+ * --oval-fill; `oval-line` draws only the edge.
+ */
+@utility oval {
+  position: relative;
+  isolation: isolate;
+  border-radius: 50%;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--oval-fill, var(--action));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C0 18.7 18.7 0 50 0S100 18.7 100 50 81.3 100 50 100 0 81.3 0 50Z'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    transition: background-color 0.15s;
+  }
+}
+@utility oval-line {
+  &::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3CclipPath id='c'%3E%3Cpath d='M0 50C0 18.7 18.7 0 50 0S100 18.7 100 50 81.3 100 50 100 0 81.3 0 50Z'/%3E%3C/clipPath%3E%3Cpath clip-path='url(%23c)' d='M0 50C0 18.7 18.7 0 50 0S100 18.7 100 50 81.3 100 50 100 0 81.3 0 50Z' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  }
+}
+
+/* Page container: 1200px of content inside 48px (desktop) / 16px (phone) gutters. */
+@utility container-page {
+  width: 100%;
+  max-width: 1296px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 768px) {
+    padding-inline: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

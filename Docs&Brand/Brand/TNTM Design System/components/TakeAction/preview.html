@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=320 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TakeAction preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var N = window.NextTexasMiracle, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'ntm-pad'},h(N.TakeAction,{title:'Find your legislators',text:'[One or two sentences on the ask: which bill or issue, and what the visitor should request.]',submitLabel:'Find my legislators',privacy:'[Privacy line: what happens to this information.]'},h(N.Field,{label:'ZIP code',inputMode:'numeric',placeholder:'5 digits'}))));
+</script>
+</body>
+</html>

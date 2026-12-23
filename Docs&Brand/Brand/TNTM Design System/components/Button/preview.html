@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=96 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Button preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var N = window.NextTexasMiracle, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'ntm-pad ntm-row',style:{gap:16}},h(N.Button,{icon:'arrow-right'},'Find my legislators'),h(N.Button,{variant:'secondary'},'Read the policy'),h(N.Button,{variant:'text'},'See all stories'),h(N.Button,{disabled:true},'Sent')));
+</script>
+</body>
+</html>

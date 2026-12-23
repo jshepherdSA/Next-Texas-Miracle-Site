@@ -1,0 +1,464 @@
+{
+  "manifestVersion": 3,
+  "name": "The Next Texas Miracle",
+  "namespace": "NextTexasMiracle",
+  "files": [
+    "assets/Icons/README.md",
+    "assets/Logos/README.md",
+    "assets/Parent/README.md",
+    "components/Button/README.md",
+    "components/DiscoveryPath/README.md",
+    "components/Field/README.md",
+    "components/Figure/README.md",
+    "components/Hero/README.md",
+    "components/HornLine/README.md",
+    "components/Icon/README.md",
+    "components/Mark/README.md",
+    "components/SiteFooter/README.md",
+    "components/SiteHeader/README.md",
+    "components/StoryCard/README.md",
+    "components/TakeAction/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "fonts/Arvo-Bold.woff2",
+    "fonts/Arvo-Regular.woff2",
+    "fonts/OpenSans-Italic-Variable.woff2",
+    "fonts/OpenSans-Variable.woff2",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Starts an action or moves the visitor toward one."
+    },
+    {
+      "name": "Field",
+      "group": "Actions",
+      "summary": "One labeled text input with a hint or an error beneath."
+    },
+    {
+      "name": "SiteHeader",
+      "group": "Page frame",
+      "summary": "Top of every page: the logo, up to five links and one button."
+    },
+    {
+      "name": "Hero",
+      "group": "Page frame",
+      "summary": "Opens a page on brand navy, with one headline, one sentence and up to two buttons."
+    },
+    {
+      "name": "DiscoveryPath",
+      "group": "Storytelling",
+      "summary": "Shows science on one end and daily life on the other, joined by the logo's green bar."
+    },
+    {
+      "name": "HornLine",
+      "group": "Storytelling",
+      "summary": "A divider made from the logo's green bar and its two round ends."
+    },
+    {
+      "name": "StoryCard",
+      "group": "Storytelling",
+      "summary": "A short way into one story: photo, tag, headline, sentence."
+    },
+    {
+      "name": "Figure",
+      "group": "Storytelling",
+      "summary": "One large number and the sentence that makes it matter."
+    },
+    {
+      "name": "TakeAction",
+      "group": "Actions",
+      "summary": "The one place on a page where the visitor acts."
+    },
+    {
+      "name": "SiteFooter",
+      "group": "Page frame",
+      "summary": "Closes every page on deep navy, with the full logo, two or three link groups and the legal line."
+    },
+    {
+      "name": "Mark",
+      "group": "Brand",
+      "summary": "The icon from the logo, drawn from the original vector file."
+    },
+    {
+      "name": "Icon",
+      "group": "Brand",
+      "summary": "Bold line icons that sit well beside the logo's thick strokes."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "the-next-texas-miracle-logo-navy.png",
+        "the-next-texas-miracle-logo-white.png",
+        "the-next-texas-miracle-name-only-navy.png",
+        "the-next-texas-miracle-name-only-white.png",
+        "the-next-texas-miracle-icon-navy.svg",
+        "the-next-texas-miracle-icon-white.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/the-next-texas-miracle-logo-navy.png",
+          "id": "783a270f7d2e0d5451c93bab7684be8e"
+        },
+        {
+          "path": "assets/Logos/the-next-texas-miracle-logo-white.png",
+          "id": "4902198a28152bceec4d9bb8aa3da216"
+        },
+        {
+          "path": "assets/Logos/the-next-texas-miracle-name-only-navy.png",
+          "id": "f9b7fbc044eeec5209c1523c98b623c6"
+        },
+        {
+          "path": "assets/Logos/the-next-texas-miracle-name-only-white.png",
+          "id": "a2056e2b43c6df909c46e90549e4cc90"
+        },
+        {
+          "path": "assets/Logos/the-next-texas-miracle-icon-navy.svg",
+          "id": "bd0c20eeb0efc853b39f43a4abea71cb"
+        },
+        {
+          "path": "assets/Logos/the-next-texas-miracle-icon-white.svg",
+          "id": "cd9ecfa018251f7d41aca34441e5724a"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "flask.svg",
+        "microscope.svg",
+        "dna.svg",
+        "syringe.svg",
+        "pill.svg",
+        "heartbeat.svg",
+        "hand-heart.svg",
+        "house.svg",
+        "plant.svg",
+        "users-three.svg",
+        "bank.svg",
+        "megaphone.svg",
+        "map-pin.svg",
+        "envelope-simple.svg",
+        "calendar-blank.svg",
+        "file-text.svg",
+        "arrow-right.svg",
+        "list.svg",
+        "x.svg",
+        "check.svg",
+        "warning-circle.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/flask.svg",
+          "id": "c0c9da07b5a5fa6885b1fa801e1b7068"
+        },
+        {
+          "path": "assets/Icons/microscope.svg",
+          "id": "c6b9354079b866ffaedb8ea88ff05e9b"
+        },
+        {
+          "path": "assets/Icons/dna.svg",
+          "id": "75deeee184241a88c56648cecfc1e6a2"
+        },
+        {
+          "path": "assets/Icons/syringe.svg",
+          "id": "1b52ce27b8a5b5b541c56d5d45f9ade1"
+        },
+        {
+          "path": "assets/Icons/pill.svg",
+          "id": "9fb19d12b6e5d5f08f40b295735c20ca"
+        },
+        {
+          "path": "assets/Icons/heartbeat.svg",
+          "id": "c11a95013f889be47cdbd36ecf3551f2"
+        },
+        {
+          "path": "assets/Icons/hand-heart.svg",
+          "id": "6c37cf1cf2863b82fd9c40c8102a88fc"
+        },
+        {
+          "path": "assets/Icons/house.svg",
+          "id": "3b2f58f1f1c497c9f924c62d9643781c"
+        },
+        {
+          "path": "assets/Icons/plant.svg",
+          "id": "d170156ca28d3d952da8f0101c50fcaa"
+        },
+        {
+          "path": "assets/Icons/users-three.svg",
+          "id": "7d30ffe0c32cc9ad65903d282a76ade7"
+        },
+        {
+          "path": "assets/Icons/bank.svg",
+          "id": "78537ae28c25d65cde837d16a67ce1e2"
+        },
+        {
+          "path": "assets/Icons/megaphone.svg",
+          "id": "5527aa9f57543ff53ce69b580f0fb6af"
+        },
+        {
+          "path": "assets/Icons/map-pin.svg",
+          "id": "9ba26246d402e10f911db1b0760bb021"
+        },
+        {
+          "path": "assets/Icons/envelope-simple.svg",
+          "id": "09e10493771d7db3df4d67d9b0a2f0f9"
+        },
+        {
+          "path": "assets/Icons/calendar-blank.svg",
+          "id": "5bfa21e7bd9091d97e6723d21acd4744"
+        },
+        {
+          "path": "assets/Icons/file-text.svg",
+          "id": "1d8c265682b33c2c112430b0a943ef89"
+        },
+        {
+          "path": "assets/Icons/arrow-right.svg",
+          "id": "2f0556bfac5acdab19c528a98309516d"
+        },
+        {
+          "path": "assets/Icons/list.svg",
+          "id": "0e05ee20e6d6180b8c0846854ea0bf89"
+        },
+        {
+          "path": "assets/Icons/x.svg",
+          "id": "fb331a35f5049d8960d8edd33ba9649e"
+        },
+        {
+          "path": "assets/Icons/check.svg",
+          "id": "d950673db6d3abbd6ca9b746182a9a6a"
+        },
+        {
+          "path": "assets/Icons/warning-circle.svg",
+          "id": "ce1c65b42b45e631cc92097257364b30"
+        }
+      ]
+    },
+    {
+      "name": "Parent",
+      "order": [
+        "thbi-logo-color.jpg",
+        "thbi-logo-black.png",
+        "thbi-logo-white-on-black.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Parent/thbi-logo-color.jpg",
+          "id": "555cd7a46cf81f350765b242d2558658"
+        },
+        {
+          "path": "assets/Parent/thbi-logo-black.png",
+          "id": "462c2b074bec954fca028c658d8acfef"
+        },
+        {
+          "path": "assets/Parent/thbi-logo-white-on-black.png",
+          "id": "6a68e75634dc5178fec42ab12179162a"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Icons/arrow-right.svg": {
+        "store": "blob",
+        "id": "2f0556bfac5acdab19c528a98309516d",
+        "bytes": 230,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/bank.svg": {
+        "store": "blob",
+        "id": "78537ae28c25d65cde837d16a67ce1e2",
+        "bytes": 385,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/calendar-blank.svg": {
+        "store": "blob",
+        "id": "5bfa21e7bd9091d97e6723d21acd4744",
+        "bytes": 317,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/check.svg": {
+        "store": "blob",
+        "id": "d950673db6d3abbd6ca9b746182a9a6a",
+        "bytes": 198,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/dna.svg": {
+        "store": "blob",
+        "id": "75deeee184241a88c56648cecfc1e6a2",
+        "bytes": 680,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/envelope-simple.svg": {
+        "store": "blob",
+        "id": "09e10493771d7db3df4d67d9b0a2f0f9",
+        "bytes": 281,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/file-text.svg": {
+        "store": "blob",
+        "id": "1d8c265682b33c2c112430b0a943ef89",
+        "bytes": 424,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/flask.svg": {
+        "store": "blob",
+        "id": "c0c9da07b5a5fa6885b1fa801e1b7068",
+        "bytes": 505,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/hand-heart.svg": {
+        "store": "blob",
+        "id": "6c37cf1cf2863b82fd9c40c8102a88fc",
+        "bytes": 991,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/heartbeat.svg": {
+        "store": "blob",
+        "id": "c11a95013f889be47cdbd36ecf3551f2",
+        "bytes": 758,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/house.svg": {
+        "store": "blob",
+        "id": "3b2f58f1f1c497c9f924c62d9643781c",
+        "bytes": 378,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/list.svg": {
+        "store": "blob",
+        "id": "0e05ee20e6d6180b8c0846854ea0bf89",
+        "bytes": 264,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/map-pin.svg": {
+        "store": "blob",
+        "id": "9ba26246d402e10f911db1b0760bb021",
+        "bytes": 506,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/megaphone.svg": {
+        "store": "blob",
+        "id": "5527aa9f57543ff53ce69b580f0fb6af",
+        "bytes": 555,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/microscope.svg": {
+        "store": "blob",
+        "id": "c6b9354079b866ffaedb8ea88ff05e9b",
+        "bytes": 379,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/pill.svg": {
+        "store": "blob",
+        "id": "9fb19d12b6e5d5f08f40b295735c20ca",
+        "bytes": 417,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/plant.svg": {
+        "store": "blob",
+        "id": "d170156ca28d3d952da8f0101c50fcaa",
+        "bytes": 936,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/syringe.svg": {
+        "store": "blob",
+        "id": "1b52ce27b8a5b5b541c56d5d45f9ade1",
+        "bytes": 496,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/users-three.svg": {
+        "store": "blob",
+        "id": "7d30ffe0c32cc9ad65903d282a76ade7",
+        "bytes": 702,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/warning-circle.svg": {
+        "store": "blob",
+        "id": "ce1c65b42b45e631cc92097257364b30",
+        "bytes": 296,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/x.svg": {
+        "store": "blob",
+        "id": "fb331a35f5049d8960d8edd33ba9649e",
+        "bytes": 251,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/the-next-texas-miracle-icon-navy.svg": {
+        "store": "blob",
+        "id": "bd0c20eeb0efc853b39f43a4abea71cb",
+        "bytes": 2719,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/the-next-texas-miracle-icon-white.svg": {
+        "store": "blob",
+        "id": "cd9ecfa018251f7d41aca34441e5724a",
+        "bytes": 2719,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/the-next-texas-miracle-logo-navy.png": {
+        "store": "blob",
+        "id": "783a270f7d2e0d5451c93bab7684be8e",
+        "bytes": 179652,
+        "type": "image/png"
+      },
+      "assets/Logos/the-next-texas-miracle-logo-white.png": {
+        "store": "blob",
+        "id": "4902198a28152bceec4d9bb8aa3da216",
+        "bytes": 146131,
+        "type": "image/png"
+      },
+      "assets/Logos/the-next-texas-miracle-name-only-navy.png": {
+        "store": "blob",
+        "id": "f9b7fbc044eeec5209c1523c98b623c6",
+        "bytes": 165862,
+        "type": "image/png"
+      },
+      "assets/Logos/the-next-texas-miracle-name-only-white.png": {
+        "store": "blob",
+        "id": "a2056e2b43c6df909c46e90549e4cc90",
+        "bytes": 134276,
+        "type": "image/png"
+      },
+      "assets/Parent/thbi-logo-black.png": {
+        "store": "blob",
+        "id": "462c2b074bec954fca028c658d8acfef",
+        "bytes": 12480,
+        "type": "image/png"
+      },
+      "assets/Parent/thbi-logo-color.jpg": {
+        "store": "blob",
+        "id": "555cd7a46cf81f350765b242d2558658",
+        "bytes": 24591,
+        "type": "image/jpeg"
+      },
+      "assets/Parent/thbi-logo-white-on-black.png": {
+        "store": "blob",
+        "id": "6a68e75634dc5178fec42ab12179162a",
+        "bytes": 9632,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 688011
+  }
+}

@@ -1,0 +1,1 @@
+THBI's own logos, for pages about the organization. Do not pair them with the campaign logo, which already names THBI. These are small files (459px and 308px wide), so ask THBI for originals before printing.
