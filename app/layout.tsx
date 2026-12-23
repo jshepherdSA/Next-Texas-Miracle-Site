@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-svh">
         <a
           href="#main"
-          className="sr-only z-100 text-label font-bold text-on-action focus:not-sr-only focus:oval focus:fixed! focus:top-4 focus:left-4 focus:px-9 focus:py-4"
+          className="sr-only z-100 text-label font-bold text-on-action focus:not-sr-only focus:fixed! focus:top-4 focus:left-4 focus:rounded-full focus:bg-action focus:px-6 focus:py-3"
         >
           Skip to content
         </a>

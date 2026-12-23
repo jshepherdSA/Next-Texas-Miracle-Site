@@ -67,7 +67,7 @@ export function AskPanel({
 
       <div className="relative">
         <h3 id={`${id}-ask`} className="max-w-[24em] text-ask">
-          <span className="oval mb-6 block w-fit px-7 py-2.5 font-sans text-label font-bold tracking-normal text-navy-deep [--oval-fill:var(--green)]">
+          <span className="mb-6 block w-fit rounded-full bg-green px-5 py-2 font-sans text-label font-bold tracking-normal text-navy-deep">
             {askLabel}
           </span>
           <motion.span

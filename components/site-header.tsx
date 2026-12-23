@@ -128,7 +128,7 @@ export function SiteHeader() {
           href="#take-action"
           className={cn(
             buttonVariants({ variant: 'primary' }),
-            'hidden min-h-[52px] justify-self-end px-8 transition-[opacity,visibility] duration-300 lg:inline-flex',
+            'hidden justify-self-end transition-[opacity,visibility,background-color] duration-300 lg:inline-flex',
             wordmarkGone ? 'visible opacity-100' : 'invisible opacity-0',
           )}
         >

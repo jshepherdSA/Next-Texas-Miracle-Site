@@ -190,33 +190,6 @@
   }
 }
 
-/*
- * The button shape: the ring from the logo, stretched. It is a shade fuller than
- * a true ellipse, so the ends stay round and the label keeps its room. Painted
- * on ::before, so a focus outline is never cut off. Set the fill with
- * --oval-fill; `oval-line` draws only the edge.
- */
-@utility oval {
-  position: relative;
-  isolation: isolate;
-  border-radius: 50%;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--oval-fill, var(--action));
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C0 18.7 18.7 0 50 0S100 18.7 100 50 81.3 100 50 100 0 81.3 0 50Z'/%3E%3C/svg%3E")
-      center / 100% 100% no-repeat;
-    transition: background-color 0.15s;
-  }
-}
-@utility oval-line {
-  &::before {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3CclipPath id='c'%3E%3Cpath d='M0 50C0 18.7 18.7 0 50 0S100 18.7 100 50 81.3 100 50 100 0 81.3 0 50Z'/%3E%3C/clipPath%3E%3Cpath clip-path='url(%23c)' d='M0 50C0 18.7 18.7 0 50 0S100 18.7 100 50 81.3 100 50 100 0 81.3 0 50Z' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  }
-}
-
 /* Page container: 1200px of content inside 48px (desktop) / 16px (phone) gutters. */
 @utility container-page {
   width: 100%;

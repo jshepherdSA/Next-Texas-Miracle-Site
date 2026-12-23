@@ -91,10 +91,7 @@ export function TakeAction() {
                 />
               </div>
 
-              <Button
-                type="submit"
-                className="mt-2 min-h-[60px] justify-self-start px-10"
-              >
+              <Button type="submit" className="mt-2 justify-self-start">
                 {takeAction.submitLabel}
                 <ArrowRightIcon
                   weight="bold"

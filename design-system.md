@@ -76,18 +76,16 @@ Imagery. Nowhere else.
 
 ## Components
 
-- **Button** (shadcn `Button`, restyled): an elongated oval after the ring in the
-  logo, not a pill. 56px tall with 36px sides, so
-  the label always has room; 60px for the sign-up button. Use the `oval` utility
-  in `app/globals.css`. `primary` = green fill + navy-deep text, one per view.
-  `secondary` = `oval-line`, a 2px ink edge that fills on hover. `text` =
-  underlined in green, 3px, thickens on hover. Arrow icon nudges 3px on hover.
+- **Button** (shadcn `Button`, restyled): pill (`radius-node`), min-height 48px,
+  label type. `primary` = green fill + navy-deep text, one per view.
+  `secondary` = 2px ink outline, fills ink on hover. `text` = underlined in
+  green, 3px, thickens on hover. Arrow icon nudges 3px on hover.
 - **Dropdown** (shadcn `Accordion`, restyled): flat rows separated by 1px
   `line`, Arvo `heading-sm` trigger, round plus/minus node at the right,
   "Click to learn more" caption. Opens in under a quarter second.
 - **Stat**: Arvo `figure` numeral, `body` caption, 1px rule between items.
 - **The Ask panel**: night-theme navy panel, `radius-md`, green "Our Ask" tag
-  (`oval`, navy-deep text), ask set in Arvo `heading`/`display-lg`.
+  (pill, navy-deep text), ask set in Arvo `heading`/`display-lg`.
 - **Nav:** fixed header, links dead centre. The icon and the wordmark are always
   both on screen. Over the hero: the white icon alone on the left, white links,
   and a 1px white rule at 40% between the nav and the hero. No bar or pill. After
@@ -116,7 +114,7 @@ Imagery. Nowhere else.
 - Source files are in `Docs&Brand/images/`, resized into `public/images/`.
 - Icons: Phosphor Bold, beside words. No emoji.
 - Corners: `radius-sm` 4px (fields, images), `radius-md` 8px (panels),
-  `radius-node` 999px (nodes). Buttons and tags use `oval`. No shadows.
+  `radius-node` 999px (buttons, tags, nodes). No shadows.
 - Logo: full logo at 360px+, name-only below, icon below 140px. Navy files on
   white, white files on navy. Over a photo, only on the solid part of the fade.
   Never on green.
