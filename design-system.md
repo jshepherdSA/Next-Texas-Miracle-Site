@@ -92,8 +92,16 @@ Imagery. Nowhere else.
   48px of scroll the bar turns white. As the hero's wordmark slides half under
   it, the name slides out from behind the icon to complete the logo, and the
   button appears on the right. Pages without a hero wordmark show the full logo
-  from the start. Links are 600 14–15px with a 3px green underline on hover. Menu
-  button below 1024px.
+  from the start. Links are 600 13–15px with
+  a 3px green underline on hover. Menu button below 1024px.
+- **Progress strand** (`components/nav-strand.tsx`): reading progress in the
+  header, drawn as DNA. One green line starts at the top edge of the bar and one
+  at the bottom. They cross after the logo and in every gap between section
+  names, so each name sits in its own loop, and run on around the button. Phones
+  and tablets get a small ladder between the logo and Menu. It must never touch a
+  name: it measures the words and adapts. Hidden over the hero and when the
+  visitor reduces motion. Mark header items with `data-strand` (`start`, `label`,
+  `end`).
 - **Footer:** `navy-deep`, full white logo (carries the THBI credit), link
   groups, legal line in caption.
 - **Form field** (shadcn `Input` + `Label`): 48px tall, 2px `line-strong`

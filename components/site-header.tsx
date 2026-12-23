@@ -2,15 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useMotionValueEvent, useScroll } from 'motion/react';
 import { AnimatedMark } from '@/components/mark';
+import { NavStrand } from '@/components/nav-strand';
 import {
   ArrowRightIcon,
   ListIcon,
@@ -93,22 +87,26 @@ export function SiteHeader() {
         solid ? 'border-line bg-surface' : 'border-white/40 bg-transparent',
       )}
     >
+      <NavStrand visible={solid} />
+
       {/*
        * Three parts: the brand on the left, links dead centre, the button on the
        * right. The name and the button join as the hero's own scroll away.
        */}
-      <div className="mx-auto flex w-full max-w-[1520px] items-center justify-between gap-6 px-4 py-3 md:px-12 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-6 xl:px-10">
+      <div className="relative mx-auto flex w-full max-w-[1520px] items-center justify-between gap-6 px-4 py-3 md:px-12 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-6 xl:px-10">
         <HeaderLogo full={wordmarkGone} />
 
+        {/* The gaps are where the strand crosses, so they take what room there is. */}
         <nav
           aria-label="Main"
-          className="hidden items-center gap-5 lg:flex xl:gap-7"
+          className="hidden items-center gap-[calc(25px+(100vw-1024px)*0.1)] min-[1152px]:gap-[38px] min-[1400px]:gap-[clamp(26px,calc(26px+(100vw-1400px)*0.14),36px)] min-[1536px]:gap-[35px] lg:flex"
         >
           {nav.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="border-b-[3px] border-transparent py-1 text-center text-[14px] leading-[18px] min-[1536px]:text-[15px] font-semibold text-ink no-underline transition-colors duration-200 hover:border-green"
+              data-strand="label"
+              className="border-b-[3px] border-transparent py-1 text-center text-[13px] leading-[16px] min-[1152px]:text-[14px] min-[1152px]:leading-[18px] min-[1536px]:text-[15px] font-semibold text-ink no-underline transition-colors duration-200 hover:border-green"
             >
               {/* Two lines on small desktops, one line where there is room. */}
               {twoLines(item.label).map((line, i) => (
@@ -126,6 +124,7 @@ export function SiteHeader() {
 
         <a
           href="#take-action"
+          data-strand="end"
           className={cn(
             buttonVariants({ variant: 'primary' }),
             'hidden justify-self-end transition-[opacity,visibility,background-color] duration-300 lg:inline-flex',
@@ -136,7 +135,10 @@ export function SiteHeader() {
         </a>
 
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger className="flex min-h-12 cursor-pointer items-center gap-2 text-label font-bold text-ink lg:hidden">
+          <SheetTrigger
+            data-strand="end"
+            className="flex min-h-12 cursor-pointer items-center gap-2 text-label font-bold text-ink lg:hidden"
+          >
             <ListIcon weight="bold" className="size-6" aria-hidden="true" />
             Menu
           </SheetTrigger>
@@ -190,8 +192,6 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </div>
-
-      <ScrollProgress visible={solid} />
     </header>
   );
 }
@@ -212,7 +212,10 @@ function HeaderLogo({ full }: { full: boolean }) {
         full ? 'w-[146px] md:w-[170px]' : 'w-[57px] md:w-[66px]',
       )}
     >
-      <span className="absolute inset-y-0 left-0 block aspect-[2426/799]">
+      <span
+        data-strand="start"
+        className="absolute inset-y-0 left-0 block aspect-[2426/799]"
+      >
         <span className="absolute top-[1.45%] left-[-0.66%] z-10 block w-[40.07%]">
           <AnimatedMark />
         </span>
@@ -231,41 +234,5 @@ function HeaderLogo({ full }: { full: boolean }) {
         />
       </span>
     </a>
-  );
-}
-
-/**
- * Reading progress drawn as the horn line: a green bar that grows left to
- * right along the bottom of the header, with its round end leading.
- */
-function ScrollProgress({ visible }: { visible: boolean }) {
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const smooth = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 28,
-    restDelta: 0.001,
-  });
-  const nodeX = useTransform(smooth, (v) => `calc(${v * 100}vw - 50%)`);
-
-  if (reduce) return null;
-
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        'pointer-events-none absolute inset-x-0 -bottom-[2px] h-[3px] transition-opacity duration-300',
-        visible ? 'opacity-100' : 'opacity-0',
-      )}
-    >
-      <motion.div
-        className="h-full origin-left bg-green"
-        style={{ scaleX: smooth }}
-      />
-      <motion.div
-        className="absolute top-1/2 left-0 size-[9px] -translate-y-1/2 rounded-full bg-green"
-        style={{ x: nodeX }}
-      />
-    </div>
   );
 }
