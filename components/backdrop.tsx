@@ -118,6 +118,11 @@ export type Framing = {
   src: string;
   /** Left edge of the photo on desktop. Keep it under the solid colour. */
   from?: string;
+  /**
+   * Moves the photo up to bring a lower part into view, as a share of its height.
+   * The gap this leaves at the foot is always under the solid colour.
+   */
+  lift?: string;
   /** Which part of the photo to keep in view, on phones and on desktop. */
   focus: { phone: string; desktop: string };
   /** On desktop: how far the solid colour reaches, and where the photo is clear. */
@@ -136,6 +141,7 @@ export type Framing = {
 export function PinnedPhoto({
   src,
   from = '0%',
+  lift = '0%',
   focus,
   solid,
   clear,
@@ -151,6 +157,7 @@ export function PinnedPhoto({
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const place = {
     '--from': from,
+    '--lift': lift,
     '--phone': focus.phone,
     '--desktop': focus.desktop,
   } as React.CSSProperties;
@@ -164,7 +171,7 @@ export function PinnedPhoto({
     >
       <div className="relative h-full overflow-hidden lg:sticky lg:top-20 lg:h-[calc(100svh-80px)] lg:motion-reduce:static">
         <motion.div
-          className="absolute inset-0 lg:left-(--from)"
+          className="absolute inset-x-0 -top-(--lift) bottom-(--lift) lg:left-(--from)"
           style={reduce ? undefined : { scale }}
         >
           <Image

@@ -23,7 +23,8 @@ const PHOTOS: Record<NonNullable<Issue['photo']>, Framing> = {
   student: {
     src: '/images/student-with-books.jpg',
     from: '28%',
-    focus: { phone: '66% 40%', desktop: '60% 30%' },
+    lift: '8%',
+    focus: { phone: '66% 50%', desktop: '60% 45%' },
     solid: 'calc(var(--edge) + 490px)',
     clear: 'calc(var(--edge) + 850px)',
     tight: {
