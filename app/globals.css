@@ -31,6 +31,11 @@
   --green-text: #3c7416;
   --focus: #0079a3;
   --error: #b3261e;
+  /* Dropdown bars: the strongest contrast each ground allows. */
+  --bar: #25317b;
+  --bar-hover: #161e52;
+  --on-bar: #ffffff;
+  --panel: #ffffff;
 }
 
 [data-theme='night'] {
@@ -45,6 +50,10 @@
   --green-text: #a5db7f;
   --focus: #ffffff;
   --error: #ffc2b8;
+  --bar: #ffffff;
+  --bar-hover: #e9ecf7;
+  --on-bar: #25317b;
+  --panel: #25317b;
 }
 
 :root,
@@ -70,6 +79,22 @@
   --ring: var(--focus);
 }
 
+/*
+ * One fixed scale. Tailwind sizes spacing and breakpoints from the browser's
+ * default text size, but the type here is in pixels. With a browser set to large
+ * text the two drifted apart and the logo ran into the nav. In pixels the layout
+ * is the same for everyone, and browser zoom still scales all of it together.
+ */
+@theme {
+  --spacing: 4px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --container-md: 448px;
+}
+
 @theme inline {
   --color-navy: var(--navy);
   --color-green: var(--green);
@@ -91,6 +116,10 @@
   --color-green-text: var(--green-text);
   --color-focus: var(--focus);
   --color-error: var(--error);
+  --color-bar: var(--bar);
+  --color-bar-hover: var(--bar-hover);
+  --color-on-bar: var(--on-bar);
+  --color-panel: var(--panel);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -131,17 +160,14 @@
   --text-display-lg--letter-spacing: -0.01em;
   --text-heading: clamp(26px, 2.6vw, 30px);
   --text-heading--line-height: 1.28;
-  --text-ask: clamp(26px, 3.3vw, 44px);
-  --text-ask--line-height: 1.22;
+  --text-ask: clamp(28px, 3.3vw, 48px);
+  --text-ask--line-height: 1.2;
   --text-ask--letter-spacing: -0.01em;
   --text-heading-sm: 21px;
   --text-heading-sm--line-height: 28px;
-  --text-figure: clamp(60px, 7vw, 104px);
+  --text-figure: clamp(56px, 5.6vw, 80px);
   --text-figure--line-height: 0.94;
   --text-figure--letter-spacing: -0.03em;
-  --text-figure-md: clamp(56px, 5.6vw, 80px);
-  --text-figure-md--line-height: 0.94;
-  --text-figure-md--letter-spacing: -0.03em;
   --text-lead: clamp(19px, 1.6vw, 21px);
   --text-lead--line-height: 1.6;
   --text-body: 17px;
@@ -154,6 +180,17 @@
   --text-caption--line-height: 20px;
 
   --ease-out-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(-2px);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
 }
 
 @layer base {

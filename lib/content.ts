@@ -24,7 +24,11 @@ export type Stat = {
   label: string;
 };
 
-export type Graphic = 'wage' | 'path' | 'access';
+/** The green animations. */
+export type Graphic = 'climb' | 'path' | 'access';
+
+/** Section colours, in the order they alternate down the page. */
+export type Ground = 'grey' | 'navy' | 'white';
 
 /** A bold opening phrase, as the Word doc sets it, and the rest of the line. */
 export type Benefit = { lead?: string; text: string };
@@ -46,8 +50,10 @@ export type Issue = {
     detail?: string;
     benefits?: { intro?: string; items: Benefit[] };
   };
-  /** A drawn graphic above the figures, or a photo behind the section. */
-  visual: { graphic: Graphic } | { backdrop: string };
+  ground: Ground;
+  /** Key into the photo list in `components/issue-section.tsx`. */
+  photo?: 'student' | 'lab' | 'team';
+  graphic?: Graphic;
 };
 
 export const site = {
@@ -73,6 +79,7 @@ export const nav = [
 
 export const hero = {
   title: 'The Next Texas Miracle',
+  next: 'Continue',
   lead: 'Supporting the next generation of Texas innovation and opportunity through life sciences, groundbreaking research and better healthcare',
 } as const;
 
@@ -157,7 +164,9 @@ export const issues: Issue[] = [
         ],
       },
     },
-    visual: { graphic: 'wage' },
+    ground: 'grey',
+    photo: 'student',
+    graphic: 'climb',
   },
   {
     id: 'fighting-cancer',
@@ -200,7 +209,8 @@ export const issues: Issue[] = [
         ],
       },
     },
-    visual: { backdrop: '/images/scientists-in-lab.jpg' },
+    ground: 'navy',
+    photo: 'lab',
   },
   {
     id: 'supporting-small-business',
@@ -245,7 +255,9 @@ export const issues: Issue[] = [
         ],
       },
     },
-    visual: { graphic: 'path' },
+    ground: 'grey',
+    photo: 'team',
+    graphic: 'path',
   },
   {
     id: 'healthcare-affordability',
@@ -275,7 +287,8 @@ export const issues: Issue[] = [
       detail:
         'Support legislation that ensures Texans receive the prescription drug discounts and benefits they are entitled to, increases transparency and accountability for pharmacy benefit managers (PBMs), and removes unnecessary insurance barriers that delay access to prescribed treatments and diagnostic tests.',
     },
-    visual: { graphic: 'access' },
+    ground: 'white',
+    graphic: 'access',
   },
 ];
 

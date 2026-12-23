@@ -3,15 +3,16 @@ import { PlusIcon } from '@phosphor-icons/react/dist/ssr';
 import { cn } from '@/lib/utils';
 
 /**
- * shadcn/ui Accordion, restyled to the TNTM design system: flat rows between
- * 1px rules, slab-lettered trigger, and a round node whose plus turns to a
- * close mark when open.
+ * shadcn/ui Accordion, restyled for this site: a solid bar that looks like the
+ * button it is, in the colour that stands out most from the section (navy on
+ * light grounds, white on navy), with a large green plus that turns to a close
+ * mark when open.
  */
 function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn('flex w-full flex-col', className)}
+      className={cn('grid w-full items-start gap-4', className)}
       {...props}
     />
   );
@@ -21,7 +22,10 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('border-t border-line last:border-b', className)}
+      className={cn(
+        'rounded-[14px] bg-bar p-[2px] transition-colors duration-200 has-[[data-slot=accordion-trigger]:hover]:bg-bar-hover',
+        className,
+      )}
       {...props}
     />
   );
@@ -37,21 +41,21 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group/accordion-trigger flex min-h-11 flex-1 cursor-pointer items-center justify-between gap-6 py-5 text-left',
+          'group/accordion-trigger flex min-h-[84px] flex-1 cursor-pointer items-center justify-between gap-4 rounded-[12px] py-4 pr-4 pl-5 text-left focus-visible:-outline-offset-[6px] focus-visible:outline-on-bar lg:min-h-24 lg:pr-6 lg:pl-8',
           className,
         )}
         {...props}
       >
-        <span className="font-display text-heading-sm font-bold text-ink">
+        <span className="font-display text-[20px] leading-7 font-bold text-on-bar sm:text-[22px] xl:text-[26px] xl:leading-8">
           {children}
         </span>
         <span
           aria-hidden="true"
-          className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink text-ink transition-colors duration-200 group-hover/accordion-trigger:border-green group-hover/accordion-trigger:bg-green group-hover/accordion-trigger:text-navy-deep group-aria-expanded/accordion-trigger:border-green group-aria-expanded/accordion-trigger:bg-green group-aria-expanded/accordion-trigger:text-navy-deep"
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-green text-navy-deep transition-transform duration-300 ease-out-brand group-hover/accordion-trigger:scale-110 lg:size-14"
         >
           <PlusIcon
             weight="bold"
-            className="size-5 transition-transform duration-300 ease-out-brand group-aria-expanded/accordion-trigger:rotate-45"
+            className="size-6 transition-transform duration-300 ease-out-brand group-aria-expanded/accordion-trigger:rotate-45 lg:size-7"
           />
         </span>
       </AccordionPrimitive.Trigger>
@@ -67,10 +71,12 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden transition-[height] duration-250 ease-out data-ending-style:h-0 data-starting-style:h-0"
+      className="h-(--accordion-panel-height) overflow-hidden rounded-b-[12px] bg-panel transition-[height] duration-250 ease-out data-ending-style:h-0 data-starting-style:h-0"
       {...props}
     >
-      <div className={cn('pr-0 pb-6 md:pr-16', className)}>{children}</div>
+      <div className={cn('px-5 py-6 text-body lg:px-8 lg:py-7', className)}>
+        {children}
+      </div>
     </AccordionPrimitive.Panel>
   );
 }

@@ -16,14 +16,7 @@ function format(stat: Stat, value: number) {
 }
 
 /** One big number that counts up once when it scrolls into view. */
-export function StatFigure({
-  stat,
-  size = 'lg',
-}: {
-  stat: Stat;
-  /** `md` fits three across a full-width row. */
-  size?: 'lg' | 'md';
-}) {
+export function StatFigure({ stat }: { stat: Stat }) {
   const rowRef = useRef<HTMLDivElement>(null);
   const numberRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(rowRef, { once: true, margin: '0px 0px -12% 0px' });
@@ -66,19 +59,13 @@ export function StatFigure({
       >
         <p className="flex flex-wrap items-baseline gap-x-4 font-display font-bold text-ink">
           <span className="sr-only">{spoken}</span>
-          <span
-            aria-hidden="true"
-            className={size === 'lg' ? 'text-figure' : 'text-figure-md'}
-          >
+          <span aria-hidden="true" className="text-figure">
             {stat.prefix}
             <span ref={numberRef}>{finalText}</span>
             {stat.suffix}
           </span>
           {stat.unit ? (
-            <span
-              aria-hidden="true"
-              className={size === 'lg' ? 'text-display-lg' : 'text-heading'}
-            >
+            <span aria-hidden="true" className="text-heading">
               {stat.unit}
             </span>
           ) : null}

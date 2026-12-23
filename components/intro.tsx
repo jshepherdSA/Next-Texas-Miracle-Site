@@ -1,101 +1,37 @@
-'use client';
-
-import { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from 'motion/react';
-import { useReducedMotion } from '@/hooks/use-reduced-motion';
-import { BackdropPhoto, Shade } from '@/components/backdrop';
-import { HornLine } from '@/components/horn-line';
-import { Reveal } from '@/components/reveal';
 import { intro } from '@/lib/content';
 
-/**
- * The light counterpart to the hero: the photo bleeds off the left edge and
- * dissolves into the white page, with the words on the right.
+/*
+ * The intro is words only, so it reads fast and scrolls past quickly. It comes in
+ * two parts because the title belongs to the first screen: the hero is sized to
+ * leave room for the title and nothing else (see `app/page.tsx`).
  */
-export function Intro() {
-  const ref = useRef<HTMLHeadingElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 0.9', 'start 0.4'],
-  });
-  const words = intro.title.split(' ');
 
+export function IntroTitle() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="relative isolate overflow-hidden bg-surface [--shade:var(--surface)]"
-    >
-      {/*
-       * On desktop the box ends just past the middle, where the words begin.
-       * The photo is placed from there too, so the doctor's face stays clear of
-       * the fade and her colleague stays hidden behind it at every width.
-       */}
-      <div className="relative aspect-[1/1] overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[calc(50vw+60px)]">
-        <BackdropPhoto
-          src="/images/doctor-with-tablet.jpg"
-          sizes="(min-width: 1024px) 105vw, 190vw"
-          drift={2.5}
-          className="object-[36%_50%] lg:object-[min(0px,calc(50vw-990px))_50%]"
-        />
-        <Shade side="bottom" solid="0%" clear="42%" className="lg:hidden" />
-        <Shade
-          side="right"
-          solid="24px"
-          clear="180px"
-          className="hidden lg:block"
-        />
+    <div id="about" className="bg-surface">
+      <div className="container-page pt-8 pb-6 md:pt-11 md:pb-8">
+        <h2
+          id="about-title"
+          className="text-[30px] leading-[1.15] tracking-[-0.01em] sm:text-display-lg"
+        >
+          {intro.title}
+        </h2>
       </div>
-
-      <div className="container-page relative pt-2 pb-16 lg:grid lg:grid-cols-2 lg:py-24">
-        <div className="lg:col-start-2 lg:pl-12">
-          <h2 id="about-title" ref={ref} className="text-display-lg">
-            {reduce
-              ? intro.title
-              : words.map((word, i) => (
-                  <Word
-                    key={i}
-                    progress={scrollYProgress}
-                    range={[i / words.length, (i + 1) / words.length]}
-                  >
-                    {word}
-                    {i < words.length - 1 ? ' ' : ''}
-                  </Word>
-                ))}
-          </h2>
-
-          <Reveal className="mt-8">
-            <p className="font-display text-heading-sm font-bold text-ink">
-              {intro.subtitle}
-            </p>
-          </Reveal>
-          <Reveal className="mt-5" delay={0.08}>
-            <p className="text-body">{intro.body}</p>
-          </Reveal>
-
-          <HornLine className="mt-10 lg:mt-12" />
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
-/** One headline word that sharpens from faint to full ink as the page scrolls. */
-function Word({
-  children,
-  progress,
-  range,
-}: {
-  children: React.ReactNode;
-  progress: MotionValue<number>;
-  range: [number, number];
-}) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
-  return <motion.span style={{ opacity }}>{children}</motion.span>;
+export function IntroBody() {
+  return (
+    <section aria-labelledby="about-title" className="bg-surface">
+      <div className="container-page grid gap-5 pb-14 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:pb-20">
+        <p className="font-display text-heading-sm font-bold text-ink lg:text-[24px] lg:leading-8">
+          {intro.subtitle}
+        </p>
+        <p className="max-w-[40em] text-body lg:text-[19px] lg:leading-8">
+          {intro.body}
+        </p>
+      </div>
+    </section>
+  );
 }

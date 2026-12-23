@@ -3,171 +3,231 @@
 import { useRef } from 'react';
 import {
   motion,
-  useInView,
   useScroll,
   useTransform,
   type MotionValue,
 } from 'motion/react';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import {
+  BriefcaseIcon,
   FlaskIcon,
   HandHeartIcon,
   PillIcon,
   StorefrontIcon,
 } from '@phosphor-icons/react/dist/ssr';
 import type { Icon } from '@phosphor-icons/react';
-import { EASE_OUT } from '@/components/motion-provider';
 import type { Graphic } from '@/lib/content';
 import { cn } from '@/lib/utils';
 
 /**
- * Flat, decorative visuals built from the mark's vocabulary: bars, nodes and
- * the horn line. Each restates a figure that is already on the page in text,
- * so they are hidden from screen readers. The two discovery paths sit straight
- * on the page; only the chart has a ground of its own.
+ * The green animations, built from the logo's two round ends and the bar that
+ * joins them. They sit straight on the page and are decorative: each restates
+ * something the section already says, so screen readers skip them.
+ *
+ * `wide` runs across the whole section on desktop; otherwise it fits a column.
  */
-export function IssueVisual({ kind }: { kind: Graphic }) {
-  if (kind === 'path') {
-    return <PathVisual from={FlaskIcon} to={StorefrontIcon} />;
-  }
-  if (kind === 'access') {
-    return <PathVisual from={PillIcon} to={HandHeartIcon} barriers />;
-  }
-  return (
-    <div
-      aria-hidden="true"
-      className="relative aspect-[16/10] overflow-hidden rounded-md bg-surface"
-    >
-      <WageVisual />
-    </div>
-  );
-}
-
-/* 61% above the private-sector average, drawn to scale. */
-function WageVisual() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -20% 0px' });
-  const grow = (delay: number) => ({
-    initial: { scaleY: 0 },
-    animate: inView ? { scaleY: 1 } : undefined,
-    transition: { duration: 1.1, ease: EASE_OUT, delay },
-  });
-
-  return (
-    <div
-      ref={ref}
-      className="absolute inset-0 grid grid-cols-2 gap-[6%] px-[12%] pt-[6%] pb-[5%]"
-    >
-      <div className="flex min-h-0 flex-col">
-        <div className="relative flex-1">
-          <motion.div
-            className="absolute inset-x-0 bottom-0 h-[50%] origin-bottom rounded-t-sm bg-navy"
-            {...grow(0)}
-          />
-        </div>
-        <p className="mt-3 min-h-10 text-caption font-bold text-ink md:min-h-0 md:text-body-sm">
-          Private sector average
-        </p>
-      </div>
-      <div className="flex min-h-0 flex-col">
-        <div className="relative flex-1">
-          {/* 50% × 1.61 = 80.5% */}
-          <motion.div
-            className="absolute inset-x-0 bottom-0 h-[80.5%] origin-bottom rounded-t-sm bg-green"
-            {...grow(0.15)}
-          />
-          <motion.p
-            className="absolute inset-x-0 bottom-[80.5%] pb-1 font-display text-heading font-bold text-ink md:text-display-lg"
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.9 }}
-          >
-            +61%
-          </motion.p>
-        </div>
-        <p className="mt-3 min-h-10 text-caption font-bold text-ink md:min-h-0 md:text-body-sm">
-          Life sciences
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/*
- * The discovery path: two round ends joined by the green bar, which draws
- * left to right as the visitor scrolls. With `barriers`, three navy bars
- * lift out of its way.
- */
-function PathVisual({
-  from: From,
-  to: To,
-  barriers = false,
+export function IssueGraphic({
+  kind,
+  wide = false,
 }: {
-  from: Icon;
-  to: Icon;
-  barriers?: boolean;
+  kind: Graphic;
+  wide?: boolean;
 }) {
+  if (kind === 'climb') return <Climb />;
+  if (kind === 'path') {
+    return <DiscoveryPath from={FlaskIcon} to={StorefrontIcon} wide={wide} />;
+  }
+  return (
+    <DiscoveryPath from={PillIcon} to={HandHeartIcon} wide={wide} barriers />
+  );
+}
+
+/**
+ * One line, from the centre of the first circle to the centre of the last. The
+ * box has the same proportions as the graphic, so nothing is stretched.
+ */
+type Line = {
+  box: string;
+  d: string;
+  weight: number;
+  /** How far along its length the line meets the last circle. */
+  touch: number;
+};
+
+const PATH: { narrow: Line; wide: Line } = {
+  narrow: {
+    box: '0 0 300 100',
+    d: 'M33 56.25 C 73.95 95, 109.05 95, 150 50 S 226.05 5, 267 43.75',
+    weight: 18.9,
+    touch: 0.88,
+  },
+  wide: {
+    box: '0 0 700 100',
+    d: 'M32.9 56.25 C 88.4 93.75, 151.8 93.75, 219.2 52.5 S 338.1 10, 405.5 48.75 S 524.4 91.25, 579.9 61.25 S 643.3 36.25, 667.1 43.75',
+    weight: 18.9,
+    touch: 0.95,
+  },
+};
+
+const CLIMB: { narrow: Line; wide: Line } = {
+  narrow: {
+    box: '0 0 230 100',
+    d: 'M20.7 76 C 45.7 80, 63.9 88.75, 88.8 70 S 134.3 16.25, 161.5 28.75 S 191 32.5, 203.7 26',
+    weight: 12.9,
+    touch: 0.87,
+  },
+  wide: {
+    box: '0 0 600 100',
+    d: 'M24 76 C 85.4 77.5, 133.1 87.5, 197.8 72.5 S 317.2 25, 385.3 33.75 S 501.2 36.25, 569.5 26',
+    weight: 15,
+    touch: 0.945,
+  },
+};
+
+/** When, in that scroll, a line reaches its last circle. */
+const TOUCH = 0.87;
+
+/** 0 to 1 as the graphic comes up the screen. Simply 1 with Reduce Motion on. */
+function useDraw() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.85', 'start 0.25'],
+    offset: ['start 0.88', 'start 0.35'],
   });
-  const clipPath = useTransform(
-    scrollYProgress,
-    (v) => `inset(-60% ${(1 - v) * 100}% -60% 0%)`,
+  const progress = useTransform(scrollYProgress, (v) => (reduce ? 1 : v));
+  return { ref, reduce, progress };
+}
+
+/**
+ * Drawn along its own length, so the tip is always round and follows the curve.
+ * It starts and stops at the centres of the circles, which cover both ends.
+ */
+function GreenLine({
+  line,
+  progress,
+  className,
+}: {
+  line: Line;
+  progress: MotionValue<number>;
+  className?: string;
+}) {
+  // Every line meets its circle at the same moment, whatever its length.
+  const length = useTransform(progress, [0, TOUCH, 1], [0, line.touch, 1]);
+  return (
+    <svg
+      viewBox={line.box}
+      className={cn('absolute inset-0 size-full overflow-visible', className)}
+    >
+      <motion.path
+        d={line.d}
+        fill="none"
+        stroke="var(--green)"
+        strokeWidth={line.weight}
+        strokeLinecap="round"
+        style={{ pathLength: length }}
+      />
+    </svg>
   );
-  const endOpacity = useTransform(scrollYProgress, [0.82, 1], [0.3, 1]);
-  const endScale = useTransform(scrollYProgress, [0.82, 1], [0.82, 1]);
+}
+
+const CIRCLE = 'absolute aspect-square rounded-full';
+const FACE = 'grid place-items-center rounded-full bg-green text-navy-deep';
+
+/**
+ * The circle the line is heading for. It waits pale, then lights up as the line
+ * reaches it. The section colour behind it keeps it solid the whole time, so the
+ * line passes out of sight behind it instead of showing through.
+ */
+function EndCircle({
+  progress,
+  className,
+  children,
+}: {
+  progress: MotionValue<number>;
+  className: string;
+  children: React.ReactNode;
+}) {
+  const lit = [TOUCH - 0.03, TOUCH + 0.07];
+  const opacity = useTransform(progress, lit, [0.35, 1]);
+  const scale = useTransform(progress, lit, [0.86, 1]);
+  return (
+    <motion.div className={cn(CIRCLE, className)} style={{ y: '-50%', scale }}>
+      <span className="absolute inset-px rounded-full bg-(--shade)" />
+      <motion.span className={cn(FACE, 'absolute inset-0')} style={{ opacity }}>
+        {children}
+      </motion.span>
+    </motion.div>
+  );
+}
+
+/*
+ * Two circles joined by the green line, which draws from one to the other as the
+ * visitor scrolls. With `barriers`, three navy bars lift out of its way.
+ */
+function DiscoveryPath({
+  from: From,
+  to: To,
+  wide,
+  barriers = false,
+}: {
+  from: Icon;
+  to: Icon;
+  wide: boolean;
+  barriers?: boolean;
+}) {
+  const { ref, reduce, progress } = useDraw();
+  const size = cn('w-[22%]', wide && 'lg:w-[9.4%]');
 
   return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className={cn('@container', barriers && 'py-[7%]')}
-    >
-      <div className="relative aspect-[3/1]">
-        <motion.svg
-          viewBox="0 0 800 160"
-          preserveAspectRatio="none"
-          className="absolute inset-y-0 left-[11%] h-full w-[78%] overflow-visible"
-          style={reduce ? undefined : { clipPath }}
-        >
-          <path
-            d="M0 90 C 140 152, 260 152, 400 80 S 660 8, 800 70"
-            fill="none"
-            stroke="var(--green)"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            style={{ strokeWidth: '6.3cqw' }}
+    <div ref={ref} aria-hidden="true" className={cn(barriers && 'py-[7%]')}>
+      <div className={cn('relative aspect-[3/1]', wide && 'lg:aspect-[7/1]')}>
+        <GreenLine
+          line={PATH.narrow}
+          progress={progress}
+          className={cn(wide && 'lg:hidden')}
+        />
+        {wide ? (
+          <GreenLine
+            line={PATH.wide}
+            progress={progress}
+            className="hidden lg:block"
           />
-        </motion.svg>
+        ) : null}
 
+        {/* Each bar is out of the way just before the line's round tip. */}
         {barriers && !reduce
-          ? [0.34, 0.5, 0.66].map((x, i) => (
+          ? [
+              { left: '34%', range: [0.04, 0.21] },
+              { left: '50%', range: [0.26, 0.43] },
+              { left: '66%', range: [0.48, 0.65] },
+            ].map((bar, i) => (
               <Barrier
-                key={x}
-                left={x}
-                progress={scrollYProgress}
-                range={[x - 0.2, x - 0.06]}
+                key={bar.left}
+                left={bar.left}
+                progress={progress}
+                range={bar.range}
                 up={i % 2 === 0}
               />
             ))
           : null}
 
-        <div className="absolute top-[56.25%] left-0 grid aspect-square w-[22%] -translate-y-1/2 place-items-center rounded-full bg-green text-navy-deep">
+        <div
+          className={cn(
+            CIRCLE,
+            FACE,
+            size,
+            'top-[56.25%] left-0 -translate-y-1/2',
+          )}
+        >
           <From weight="bold" className="size-[46%]" />
         </div>
-        <motion.div
-          className="absolute top-[43.75%] right-0 grid aspect-square w-[22%] place-items-center rounded-full bg-green text-navy-deep"
-          style={
-            reduce
-              ? { y: '-50%' }
-              : { y: '-50%', opacity: endOpacity, scale: endScale }
-          }
+        <EndCircle
+          progress={progress}
+          className={cn(size, 'top-[43.75%] right-0')}
         >
           <To weight="bold" className="size-[46%]" />
-        </motion.div>
+        </EndCircle>
       </div>
     </div>
   );
@@ -179,9 +239,9 @@ function Barrier({
   range,
   up,
 }: {
-  left: number;
+  left: string;
   progress: MotionValue<number>;
-  range: [number, number];
+  range: number[];
   up: boolean;
 }) {
   const scaleY = useTransform(progress, range, [1, 0]);
@@ -191,7 +251,65 @@ function Barrier({
         'absolute -top-[20%] h-[140%] w-[3.2%] -translate-x-1/2 rounded-full bg-navy',
         up ? 'origin-top' : 'origin-bottom',
       )}
-      style={{ left: `${left * 100}%`, scaleY }}
+      style={{ left, scaleY }}
     />
+  );
+}
+
+/*
+ * 61% above average: the green line leaves the average and climbs away from it.
+ * The two circles are drawn to scale, the second with 1.61 times the area of the
+ * first (1.27 times as wide).
+ */
+function Climb() {
+  const { ref, progress } = useDraw();
+  const label = 'absolute text-caption font-bold text-ink lg:text-label';
+
+  return (
+    <div ref={ref} aria-hidden="true" className="@container">
+      <div className="relative aspect-[2.3/1] lg:aspect-[6/1]">
+        <span className="absolute top-[76%] right-0 left-[9%] border-t-2 border-dashed border-line-strong lg:left-[4%]" />
+        <p className={cn(label, 'top-[79%] right-0 lg:top-[80%]')}>
+          Private sector average
+        </p>
+
+        <GreenLine
+          line={CLIMB.narrow}
+          progress={progress}
+          className="lg:hidden"
+        />
+        <GreenLine
+          line={CLIMB.wide}
+          progress={progress}
+          className="hidden lg:block"
+        />
+
+        <div
+          className={cn(
+            CIRCLE,
+            FACE,
+            'top-[76%] left-0 w-[18%] -translate-y-1/2 lg:w-[8%]',
+          )}
+        >
+          <BriefcaseIcon weight="bold" className="size-[46%]" />
+        </div>
+        <EndCircle
+          progress={progress}
+          className="top-[26%] right-0 w-[22.8%] lg:w-[10.15%]"
+        >
+          <span className="font-display text-[6.6cqw] font-bold lg:text-[2.9cqw]">
+            +61%
+          </span>
+        </EndCircle>
+        <p
+          className={cn(
+            label,
+            'top-[2%] right-[26%] lg:top-[8%] lg:right-[11.6%]',
+          )}
+        >
+          Life sciences
+        </p>
+      </div>
+    </div>
   );
 }

@@ -35,9 +35,9 @@ export function TakeAction() {
     >
       <div className="relative aspect-[1/1] overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[72%]">
         <BackdropPhoto
-          src="/images/doctor-outdoors.jpg"
-          sizes="(min-width: 1024px) 90vw, 150vw"
-          className="object-[82%_50%] lg:object-[72%_40%] xl:object-[100%_40%]"
+          src="/images/researchers-at-microscopes.jpg"
+          sizes="(min-width: 1024px) 90vw, 160vw"
+          className="object-[46%_40%] lg:object-[14%_40%] xl:object-[0%_40%]"
         />
         <Shade side="bottom" solid="0%" clear="50%" className="lg:hidden" />
       </div>

@@ -113,47 +113,79 @@ export function BackdropPhoto({
   );
 }
 
+/** How a photo sits behind a section. */
+export type Framing = {
+  src: string;
+  /** Left edge of the photo on desktop. Keep it under the solid colour. */
+  from?: string;
+  /** Which part of the photo to keep in view, on phones and on desktop. */
+  focus: { phone: string; desktop: string };
+  /** On desktop: how far the solid colour reaches, and where the photo is clear. */
+  solid: string;
+  clear: string;
+  /** The same two distances on small laptops, where there is less room. */
+  tight?: { solid: string; clear: string };
+  mirror?: boolean;
+};
+
 /**
- * A photo pinned behind a whole section on desktop, with the section colour
- * melting in from the left. Its parent must not clip overflow, or it can't
- * stick. On phones it is simply the top of the section.
+ * A photo pinned behind a section on desktop, with the section colour melting in
+ * from the left. Its parent must not clip overflow, or it can't stick. On phones
+ * it is simply the top of the section.
  */
-export function PinnedPhoto({ src }: { src: string }) {
+export function PinnedPhoto({
+  src,
+  from = '0%',
+  focus,
+  solid,
+  clear,
+  tight = { solid, clear },
+  mirror,
+}: Framing) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const place = {
+    '--from': from,
+    '--phone': focus.phone,
+    '--desktop': focus.desktop,
+  } as React.CSSProperties;
 
   return (
     <div
       ref={ref}
       aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-[64svh] lg:bottom-0 lg:h-auto"
+      className="absolute inset-x-0 top-0 h-[58svh] lg:bottom-0 lg:h-auto"
+      style={place}
     >
-      <div className="relative h-full overflow-hidden lg:sticky lg:top-0 lg:h-svh lg:motion-reduce:static">
+      <div className="relative h-full overflow-hidden lg:sticky lg:top-20 lg:h-[calc(100svh-80px)] lg:motion-reduce:static">
         <motion.div
-          className="absolute inset-0"
+          className="absolute inset-0 lg:left-(--from)"
           style={reduce ? undefined : { scale }}
         >
-          {/* Mirrored, so the pipette and dish sit clear of the words. */}
           <Image
             src={src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 115vw, 200vw"
-            className="-scale-x-100 object-cover object-[12%_30%] lg:object-[50%_55%]"
+            sizes="(min-width: 1024px) 100vw, 180vw"
+            className={cn(
+              'object-cover object-(--phone) lg:object-(--desktop)',
+              mirror && '-scale-x-100',
+            )}
           />
         </motion.div>
+        <Shade side="left" {...tight} className="hidden lg:block xl:hidden" />
         <Shade
           side="left"
-          solid="calc(var(--edge) + 340px)"
-          clear="calc(var(--edge) + 900px)"
-          className="hidden lg:block"
+          solid={solid}
+          clear={clear}
+          className="hidden xl:block"
         />
-        <Shade side="bottom" solid="14%" clear="80%" className="lg:hidden" />
+        <Shade side="bottom" solid="14%" clear="70%" className="lg:hidden" />
       </div>
     </div>
   );
