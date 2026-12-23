@@ -87,7 +87,6 @@ export const dropdownLabels = {
   impact: 'The Impact on Texas',
   why: 'Why Texans should care',
   benefits: 'Benefits to Texans',
-  hint: 'Click to learn more',
 } as const;
 
 export const askLabel = 'Our Ask:';

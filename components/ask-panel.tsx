@@ -100,9 +100,7 @@ export function AskPanel({
         {ask.benefits ? (
           <Accordion className="mt-10 md:mt-14">
             <AccordionItem value="benefits">
-              <AccordionTrigger hint={dropdownLabels.hint}>
-                {dropdownLabels.benefits}
-              </AccordionTrigger>
+              <AccordionTrigger>{dropdownLabels.benefits}</AccordionTrigger>
               <AccordionContent>
                 {ask.benefits.intro ? (
                   <p className="mb-5 text-body font-bold text-ink">

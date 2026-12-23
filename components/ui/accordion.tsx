@@ -30,9 +30,8 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
 function AccordionTrigger({
   className,
   children,
-  hint,
   ...props
-}: AccordionPrimitive.Trigger.Props & { hint?: string }) {
+}: AccordionPrimitive.Trigger.Props) {
   return (
     <AccordionPrimitive.Header className="m-0 flex">
       <AccordionPrimitive.Trigger
@@ -43,15 +42,8 @@ function AccordionTrigger({
         )}
         {...props}
       >
-        <span className="flex flex-col gap-1">
-          <span className="font-display text-heading-sm font-bold text-ink">
-            {children}
-          </span>
-          {hint ? (
-            <span className="font-sans text-caption font-normal text-ink-muted group-aria-expanded/accordion-trigger:hidden">
-              {hint}
-            </span>
-          ) : null}
+        <span className="font-display text-heading-sm font-bold text-ink">
+          {children}
         </span>
         <span
           aria-hidden="true"

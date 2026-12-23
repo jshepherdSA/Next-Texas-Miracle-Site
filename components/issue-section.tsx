@@ -170,17 +170,13 @@ function IssueDropdowns({
   return (
     <Accordion multiple className={className}>
       <AccordionItem value="impact" className={itemClassName}>
-        <AccordionTrigger hint={dropdownLabels.hint}>
-          {dropdownLabels.impact}
-        </AccordionTrigger>
+        <AccordionTrigger>{dropdownLabels.impact}</AccordionTrigger>
         <AccordionContent>
           <p className="text-body">{issue.impact}</p>
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="why" className={itemClassName}>
-        <AccordionTrigger hint={dropdownLabels.hint}>
-          {dropdownLabels.why}
-        </AccordionTrigger>
+        <AccordionTrigger>{dropdownLabels.why}</AccordionTrigger>
         <AccordionContent>
           <p className="text-body">{issue.why}</p>
           {issue.whyFor?.map((group) => (

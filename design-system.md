@@ -81,8 +81,8 @@ Imagery. Nowhere else.
   `secondary` = 2px ink outline, fills ink on hover. `text` = underlined in
   green, 3px, thickens on hover. Arrow icon nudges 3px on hover.
 - **Dropdown** (shadcn `Accordion`, restyled): flat rows separated by 1px
-  `line`, Arvo `heading-sm` trigger, round plus/minus node at the right,
-  "Click to learn more" caption. Opens in under a quarter second.
+  `line`. Just an Arvo `heading-sm` title and a round plus at the right that
+  turns to a close mark; no caption. Opens in under a quarter second.
 - **Stat**: Arvo `figure` numeral, `body` caption, 1px rule between items.
 - **The Ask panel**: night-theme navy panel, `radius-md`, green "Our Ask" tag
   (pill, navy-deep text), ask set in Arvo `heading`/`display-lg`.
