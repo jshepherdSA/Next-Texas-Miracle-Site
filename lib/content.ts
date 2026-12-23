@@ -59,6 +59,7 @@ export type Issue = {
 export const site = {
   name: 'The Next Texas Miracle',
   parent: 'Texas Healthcare & Bioscience Institute',
+  parentUrl: 'https://www.thbi.com/',
   description:
     'Supporting the next generation of Texas innovation and opportunity through life sciences, groundbreaking research and better healthcare.',
   // TODO(client): confirm campaign social accounts. These are THBI's own.

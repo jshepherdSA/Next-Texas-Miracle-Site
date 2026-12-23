@@ -119,8 +119,10 @@ anyway: the section's own colour melting into the photo. Nowhere else.
   name: it measures the words and adapts. Hidden over the hero and when the
   visitor reduces motion. Mark header items with `data-strand` (`start`, `label`,
   `end`).
-- **Footer:** `navy-deep`, full white logo (carries the THBI credit), link
-  groups, legal line in caption.
+- **Footer:** `navy-deep`, full white logo with the white THBI logo beside it,
+  split by a thin rule and linked to thbi.com, then link groups and the legal line
+  in caption. The design system advises against pairing the two logos; they are
+  paired here by request. Keep them apart everywhere else.
 - **Form field** (shadcn `Input` + `Label`): 48px tall, 2px `line-strong`
   border, `radius-sm`, label always visible, hint beneath.
 
